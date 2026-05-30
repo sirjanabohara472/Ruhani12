@@ -1,0 +1,33 @@
+from fastapi import FastAPI
+from fastapi.middleware.cors import CORSMiddleware
+
+from app import models
+from app.database import engine
+from app.routers import auth, dashboard, inventories, items
+
+app = FastAPI(title="InvenTrack API")
+
+# CORS must be added before routes
+app.add_middleware(
+    CORSMiddleware,
+    allow_origins=["*"],
+    allow_credentials=True,
+    allow_methods=["*"],
+    allow_headers=["*"],
+)
+
+
+@app.on_event("startup")
+def on_startup():
+    models.Base.metadata.create_all(bind=engine)
+
+
+@app.get("/")
+def root():
+    return {"message": "InvenTrack API"}
+
+
+app.include_router(auth.router)
+app.include_router(dashboard.router)
+app.include_router(inventories.router)
+app.include_router(items.router)

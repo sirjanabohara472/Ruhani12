@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.so
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+.python-version
+
+# Virtual environments
+venv/
+env/
+.venv/
+.pip-wheel-metadata/
+
+# Package managers
+pip-log.txt
+pip-delete-this-directory.txt
+
+# dotenv
+.env
+
+# Database
+sql_app.db
+*.sqlite3
+
+# Editor / OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Docker
+docker-compose.override.yml
+
+# Logs
+*.log
+pytest_cache/
+.coverage
+coverage.xml
+htmlcov/
